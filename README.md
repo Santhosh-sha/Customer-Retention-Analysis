@@ -2,7 +2,8 @@
 
 End-to-end data analysis of **1.07 million real transactions** from a UK online gift retailer (Dec 2009 – Dec 2011): data cleaning in **Python**, analysis in **SQL (MySQL)**, customer segmentation with **RFM**, **cohort retention** analysis, and an interactive **Power BI** dashboard.
 
-![Dashboard preview](powerbi/dashboard_preview_page2.png)
+![Sales Overview](powerbi_page1.png)
+![Customer Segments](powerbi_page2.png)
 
 ## Business questions
 1. How is revenue trending, and where does it come from (months, products, countries)?
@@ -79,5 +80,5 @@ customer-retention-analysis/
 ## Charts
 | | |
 |---|---|
-| ![](images/01_monthly_revenue.png) | ![](images/04_rfm_segments.png) |
-| ![](images/02_top_products.png) | ![](images/05_cohort_retention.png) |
+| ![](01_monthly_revenue.png) | ![](04_rfm_segments.png) |
+| ![](02_top_products.png) | ![](05_cohort_retention.png) |
