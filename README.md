@@ -3,6 +3,7 @@
 End-to-end data analysis of **1.07 million real transactions** from a UK online gift retailer (Dec 2009 – Dec 2011): data cleaning in **Python**, analysis in **SQL (MySQL)**, customer segmentation with **RFM**, **cohort retention** analysis, and an interactive **Power BI** dashboard.
 
 ![Sales Overview](powerbi_page1.png)
+
 ![Customer Segments](powerbi_page2.png)
 
 ## Business questions
@@ -43,42 +44,34 @@ Rows without a Customer ID (23% of rows, likely guest checkouts) are **kept** fo
 | 6 | **Concentration elsewhere too:** UK = 85% of revenue; 22% of products (1,188 of 5,334) generate 80% of revenue; almost no orders on Saturdays; cancellations = 3.6% of gross order value. |
 
 ## Recommendations
-1. **Win back the 359 high-value at-risk customers** with a personal offer, starting with the top 20 by past spend (list in `sql/03_customer_rfm.sql`, Q3).
+1. **Win back the 359 high-value at-risk customers** with a personal offer, starting with the top 20 by past spend (list in `03_customer_rfm.sql`, Q3).
 2. **Protect Champions** with early access to the autumn range before the Sep–Nov peak.
 3. **Lift second purchases** with a follow-up offer within 30 days of a customer's first order. Moving month-1 retention from 21% to 25% means 4 more repeat buyers for every 100 new customers.
 4. **Plan stock for the top ~1,200 products** before September, when demand peaks.
 
-Full write-up: [`reports/Business_Summary.md`](reports/Business_Summary.md)
+Full write-up: [`Business_Summary.md`](Business_Summary.md)
 
-## Project structure
-```
-customer-retention-analysis/
-├── data/
-│   ├── raw/                     # online_retail_II.xlsx (download, not committed)
-│   └── clean/                   # outputs of notebooks 01–02
-├── notebooks/
-│   ├── 01_data_cleaning.ipynb
-│   └── 02_analysis.ipynb        # sales, RFM, cohort retention
-├── sql/
-│   ├── 01_create_and_load.sql   # create table + load CSV into MySQL
-│   ├── 02_sales_analysis.sql    # trends, MoM growth, top products, Pareto, countries
-│   ├── 03_customer_rfm.sql      # RFM scoring with NTILE + segments
-│   └── 04_cohort_retention.sql  # cohort matrix + retention rates
-├── powerbi/
-│   ├── PowerBI_Guide.md         # data model, DAX measures, page layout
-│   └── dashboard_preview_*.png
-├── images/                      # charts from the notebooks
-└── reports/Business_Summary.md
-```
+## Files in this repository
+| File | What it does |
+|---|---|
+| `01_data_cleaning.ipynb` | Loads both Excel sheets, removes duplicates, cancellations, non-product codes and invalid rows |
+| `02_analysis.ipynb` | Sales trends, RFM segmentation, cohort retention, charts |
+| `01_create_and_load.sql` | Creates the MySQL table and loads the cleaned CSV |
+| `02_sales_analysis.sql` | Trends, MoM growth (LAG), top products (RANK), Pareto, countries |
+| `03_customer_rfm.sql` | RFM scoring with NTILE + customer segments |
+| `04_cohort_retention.sql` | Cohort matrix and retention rates |
+| `Customer_retention_Dashboard.pbix` | Power BI dashboard (Sales Overview, Customer Segments) |
+| `PowerBI_Guide.md` | Data model, DAX measures and page layout |
+| `Business_Summary.md` | Findings and recommendations |
 
 ## How to run
 1. `pip install -r requirements.txt`
-2. Put the raw Excel file in `data/raw/`, then run `notebooks/01_data_cleaning.ipynb` and `02_analysis.ipynb` (about 2 minutes).
-3. MySQL: edit the file path in `sql/01_create_and_load.sql`, run it, then run scripts 02–04.
-4. Power BI: follow `powerbi/PowerBI_Guide.md`.
+2. Download the raw Excel file to `data/raw/online_retail_II.xlsx`, then run `01_data_cleaning.ipynb` and `02_analysis.ipynb`.
+3. MySQL: edit the file path in `01_create_and_load.sql`, run it, then run scripts 02–04.
+4. Power BI: open `Customer_retention_Dashboard.pbix`, or rebuild it with `PowerBI_Guide.md`.
 
 ## Charts
 | | |
 |---|---|
-| ![](01_monthly_revenue.png) | ![](04_rfm_segments.png) |
-| ![](02_top_products.png) | ![](05_cohort_retention.png) |
+| ![Monthly revenue](01_monthly_revenue.png) | ![RFM segments](04_rfm_segments.png) |
+| ![Top products](02_top_products.png) | ![Cohort retention](05_cohort_retention.png) |
